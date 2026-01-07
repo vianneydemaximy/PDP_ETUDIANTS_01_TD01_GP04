@@ -1,5 +1,6 @@
 #include <Arduino.h>
 #include "DHT.h"
+#include "esp_sleep.h"
 
 // Define the pins that we will use
 #define CAPTEUR 33
@@ -15,11 +16,6 @@ void setup() {
   dht.begin();
   Serial.println(F("DHTxx test!"));
 
-  
-}
-
-void loop() {
-  delay(5000);
   float h = dht.readHumidity();
   float t = dht.readTemperature();
 
@@ -33,4 +29,13 @@ void loop() {
   Serial.print(F("%  Temperature: "));
   Serial.print(t);
   Serial.println(F("°C"));
+
+  Serial.println("Bisous je m'endor");
+  esp_sleep_enable_timer_wakeup(5ULL * 1000000ULL);
+
+  esp_deep_sleep_start();
+}
+
+void loop() {
+
 }
